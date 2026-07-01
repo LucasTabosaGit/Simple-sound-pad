@@ -104,19 +104,13 @@ Agora, quando você tocar um som no Soundpad, as outras pessoas ouvem
 - **"Não aparece `CABLE Input`/`CABLE Output`"** → o VB-CABLE não foi instalado
   ou o PC não foi reiniciado. Refaça o Passo 1.
 
-## Compilar do código
+## Rodar do código (desenvolvedor)
+
+O `Executar-Soundpad.bat` já faz isso para o usuário comum. Manualmente:
 
 ```sh
-# rodar em desenvolvimento
-dotnet run
-
-# gerar o .exe único (self-contained, sem precisar de .NET na máquina alvo)
-dotnet publish -c Release -r win-x64 --self-contained true ^
-  -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true ^
-  -p:EnableCompressionInSingleFile=true
-
-# gerar o instalador (precisa do Inno Setup 6 -> ISCC.exe)
-ISCC installer.iss
+dotnet run             # rodar em desenvolvimento
+dotnet build -c Release  # só compilar
 ```
 
 ## Estrutura
@@ -131,7 +125,7 @@ ISCC installer.iss
 | `Hotkey.cs` / `HotkeyCaptureForm.cs` | Modelo e captura de atalhos personalizados |
 | `SoundRow.cs` / `SeekBar.cs` | Controles de UI (linha de som, barra de progresso) |
 | `AppSettings.cs` | Persistência em `%AppData%\SimpleSoundpad\settings.json` |
-| `installer.iss` | Script do instalador (Inno Setup) |
+| `Executar-Soundpad.bat` | Abre o app com um clique (instala o .NET se faltar) |
 
 ## Notas
 
@@ -142,28 +136,20 @@ ISCC installer.iss
 
 ## Lançar uma atualização
 
-A versão fica num lugar só: `<Version>` no `SimpleSoundpad.csproj`
-(o app mostra no título e o instalador lê do `.exe`).
+Como o app roda direto do código-fonte, publicar uma nova versão é só enviar as
+mudanças pro GitHub. A versão fica num lugar só: `<Version>` no
+`SimpleSoundpad.csproj` (o app mostra no título).
 
 ```sh
 # 1. Bump a versão no .csproj (ex.: 1.0.0 -> 1.1.0) e anote no CHANGELOG.md
-# 2. Gerar o executável novo
-dotnet publish -c Release -r win-x64 --self-contained true ^
-  -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true ^
-  -p:EnableCompressionInSingleFile=true
-copy bin\Release\net8.0-windows\win-x64\publish\SimpleSoundpad.exe SimpleSoundpad-dist\
-
-# 3. Gerar o instalador
-ISCC installer.iss
-
-# 4. Versionar e marcar a versão
+# 2. Enviar pro GitHub
 git add -A
 git commit -m "v1.1.0"
-git tag v1.1.0
-git push && git push --tags
-
-# 5. No GitHub: criar um Release na tag e anexar o Soundpad-Setup.exe
+git push
 ```
+
+Os usuários só precisam baixar o ZIP de novo (ou dar `git pull`) e rodar o
+`Executar-Soundpad.bat`.
 
 ## Licença
 
