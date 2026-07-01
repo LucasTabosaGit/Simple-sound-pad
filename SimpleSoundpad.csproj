@@ -8,6 +8,10 @@
     <UseWindowsForms>true</UseWindowsForms>
     <AssemblyName>SimpleSoundpad</AssemblyName>
     <RootNamespace>SimpleSoundpad</RootNamespace>
+
+    <!-- Versão do app (fonte única). Bump aqui a cada update. -->
+    <Version>1.0.0</Version>
+    <Product>Simple Soundpad</Product>
   </PropertyGroup>
 
   <ItemGroup>

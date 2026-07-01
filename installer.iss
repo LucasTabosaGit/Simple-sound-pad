@@ -2,8 +2,9 @@
 ; Gera: Soundpad-Setup.exe
 
 #define MyAppName "Simple Soundpad"
-#define MyAppVersion "1.0"
 #define MyAppExe "SimpleSoundpad.exe"
+; Versão lida automaticamente do .exe publicado (fonte única no .csproj).
+#define MyAppVersion GetFileVersion("SimpleSoundpad-dist\SimpleSoundpad.exe")
 
 [Setup]
 AppId={{8B7E4C2A-6E3D-4F1B-9A2C-1A2B3C4D5E6F}

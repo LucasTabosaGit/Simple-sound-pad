@@ -79,6 +79,31 @@ ISCC installer.iss
 - Se um jogo rodar **como administrador**, rode o Soundpad como administrador também,
   senão os atalhos podem não disparar enquanto o jogo estiver em foco.
 
+## Lançar uma atualização
+
+A versão fica num lugar só: `<Version>` no `SimpleSoundpad.csproj`
+(o app mostra no título e o instalador lê do `.exe`).
+
+```sh
+# 1. Bump a versão no .csproj (ex.: 1.0.0 -> 1.1.0) e anote no CHANGELOG.md
+# 2. Gerar o executável novo
+dotnet publish -c Release -r win-x64 --self-contained true ^
+  -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true ^
+  -p:EnableCompressionInSingleFile=true
+copy bin\Release\net8.0-windows\win-x64\publish\SimpleSoundpad.exe SimpleSoundpad-dist\
+
+# 3. Gerar o instalador
+ISCC installer.iss
+
+# 4. Versionar e marcar a versão
+git add -A
+git commit -m "v1.1.0"
+git tag v1.1.0
+git push && git push --tags
+
+# 5. No GitHub: criar um Release na tag e anexar o Soundpad-Setup.exe
+```
+
 ## Licença
 
 [MIT](LICENSE). Usa [NAudio](https://github.com/naudio/NAudio) (MIT).

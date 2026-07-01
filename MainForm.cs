@@ -65,7 +65,7 @@ public sealed class MainForm : Form
         _settings = AppSettings.Load();
         _hotkeys = _settings.Hotkeys;
 
-        Text = "Simple Soundpad";
+        Text = $"Simple Soundpad v{Application.ProductVersion.Split('+')[0]}";
         ClientSize = new Size(600, 820);
         StartPosition = FormStartPosition.CenterScreen;
         MinimumSize = new Size(540, 700);
