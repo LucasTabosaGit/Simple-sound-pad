@@ -1,0 +1,106 @@
+==========================================================
+              SIMPLE SOUNDPAD - LEIA ANTES DE USAR
+==========================================================
+
+O que e: toca efeitos .mp3 MISTURADOS com a sua voz, e manda
+tudo para um "microfone virtual". Assim no seu app de voz ou
+jogo, as pessoas ouvem sua voz + os efeitos.
+
+
+----------------------------------------------------------
+PASSO 1 (OBRIGATORIO) - Instalar o VB-CABLE
+----------------------------------------------------------
+O programa SOZINHO nao cria o microfone virtual. Ele precisa
+de um "cabo de audio virtual". Use o VB-CABLE (gratis):
+
+  1. Baixe em:  https://vb-audio.com/Cable/
+  2. Extraia o .zip
+  3. Clique com o botao direito em "VBCABLE_Setup_x64.exe"
+     e escolha "Executar como administrador"
+  4. Clique em "Install Driver" e confirme
+  5. Reinicie o PC (recomendado)
+
+Sem isso o programa abre, mas o som NAO chega no app de voz.
+
+
+----------------------------------------------------------
+PASSO 2 - Colocar seus sons
+----------------------------------------------------------
+Coloque seus arquivos .mp3 dentro da pasta "sounds" que esta
+junto do programa (ou use o botao "Adicionar", ou arraste os
+arquivos para a janela). Eles viram F1, F2, F3... em ordem
+alfabetica (ate F12).
+
+Dica: use numero na frente pra ordenar, ex:
+  01-airhorn.mp3
+  02-bruh.mp3
+
+
+----------------------------------------------------------
+PASSO 3 - Abrir o programa
+----------------------------------------------------------
+Abra "SimpleSoundpad.exe".
+
+>> O Windows pode mostrar uma tela azul "O Windows protegeu
+   seu PC" (SmartScreen). Isso e normal em programa novo sem
+   assinatura paga. Clique em "Mais informacoes" e depois em
+   "Executar assim mesmo".
+
+>> Alguns antivirus podem reclamar porque o programa "escuta"
+   as teclas F1..F12 (e o que faz os atalhos funcionarem fora
+   da janela). E falso positivo. Se precisar, libere/permita.
+
+Na janela do programa:
+  - Saida: escolha "CABLE Input" (ele tenta sozinho)
+  - Microfone: escolha o seu microfone real
+  - Clique "Iniciar" (ou simplesmente clique num som que ele
+    ja inicia sozinho). O programa lembra suas escolhas.
+
+
+----------------------------------------------------------
+PASSO 4 - Configurar o app de voz ou jogo
+----------------------------------------------------------
+Nas configuracoes de VOZ do seu app/jogo, escolha como
+microfone (dispositivo de ENTRADA):
+
+      "CABLE Output (VB-Audio Virtual Cable)"
+
+Pronto. Agora sua voz + os efeitos vao para as pessoas.
+
+
+----------------------------------------------------------
+CONTROLES
+----------------------------------------------------------
+  Clique no som   toca o som
+  Atalhos         cada som tem um atalho (F1, F2... por padrao)
+                  que funciona MESMO fora da janela / em jogo.
+  ESC             corta todos os efeitos
+
+  TROCAR O ATALHO de um som:
+    Clique no botao do teclado (icone na linha do som) e
+    pressione a tecla/combinacao que quiser (ex.: A, Ctrl+1,
+    Alt+Q). Backspace remove; ESC cancela.
+
+  RODAR EM SEGUNDO PLANO:
+    Minimize a janela: o programa vai para a bandeja (ao lado
+    do relogio) e continua funcionando - os atalhos seguem
+    ativos. Duplo-clique no icone da bandeja para reabrir.
+
+  Na janela:
+    - Sliders de volume: Microfone e Efeitos (ao vivo)
+    - Barra de REPRODUCAO: mostra o tempo do som; clique nela
+      para avancar/voltar. Botoes Pausar e Parar.
+    - Buscar: filtra os sons pelo nome
+    - "No topo": mantem a janela sempre por cima
+    - "Adicionar" ou arraste .mp3 para a janela: inclui sons
+    - "Pasta": abre a pasta de sons no Explorer
+    - "Recarregar": atualiza a lista
+
+
+----------------------------------------------------------
+REQUISITOS
+----------------------------------------------------------
+  - Windows 10 ou 11, 64 bits
+  - VB-CABLE instalado (Passo 1)
+  - Nao precisa instalar .NET (ja vem embutido no .exe)
+==========================================================

@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AssemblyName>SimpleSoundpad</AssemblyName>
+    <RootNamespace>SimpleSoundpad</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="NAudio" Version="2.2.1" />
+  </ItemGroup>
+
+  <!--
+    Os sons NÃO são embutidos no build: o app cria/usa a pasta "sounds"
+    ao lado do .exe em tempo de execução. No pacote distribuído eles ficam
+    em SimpleSoundpad-dist\sounds (única pasta de sons).
+  -->
+
+</Project>

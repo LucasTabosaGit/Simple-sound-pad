@@ -1,0 +1,42 @@
+# ---- Build do .NET ----
+[Bb]in/
+[Oo]bj/
+[Dd]ebug/
+[Rr]elease/
+*.user
+*.suo
+.vs/
+
+# ---- Saída publicada / distribuição (tudo gerado pelo publish) ----
+SimpleSoundpad-dist/
+publish/
+
+# ---- Pacotes para enviar aos amigos (binários grandes, não versionar) ----
+*.zip
+*.rar
+*.7z
+
+# ---- Instalador gerado pelo Inno Setup (o script installer.iss FICA versionado) ----
+Soundpad-Setup.exe
+Output/
+
+# ---- Logs ----
+soundpad-error.log
+*.log
+
+# ---- Driver de terceiro baixado (não redistribuir/versionar) ----
+Virtual Audio Driver Signed*/
+VBCABLE_*/
+
+# ---- Áudios pessoais / com direitos autorais ----
+# (o app cria a pasta 'sounds' ao lado do .exe em tempo de execução)
+sounds/
+*.mp3
+
+# ---- Mensagem pessoal de divulgação (contém link/placeholder) ----
+MENSAGEM-PRA-AMIGOS.txt
+
+# ---- Editores ----
+.idea/
+*.swp
+.DS_Store
