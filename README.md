@@ -29,19 +29,80 @@ Efeitos .mp3 ─────┘                                       │  (o ca
 
 - Windows 10/11 **64 bits**
 - [VB-CABLE](https://vb-audio.com/Cable/) instalado (o app avisa e abre o download se faltar)
-- Para **usar**: nada mais (o `.exe` já traz o runtime do .NET embutido)
-- Para **compilar**: [.NET 8 SDK](https://dotnet.microsoft.com/download)
+- Para **usar**: basta o **`Executar-Soundpad.bat`** — na primeira execução ele
+  instala sozinho o **.NET 8** (via `winget`) se você ainda não tiver
+- Para **compilar manualmente**: [.NET 8 SDK](https://dotnet.microsoft.com/download)
 
-## Instalação (usuário)
+## 📖 Tutorial simples (para qualquer pessoa)
 
-1. Baixe o **`Soundpad-Setup.exe`** na aba *Releases*.
-2. Rode o instalador (o SmartScreen pode avisar por ser app sem assinatura paga:
-   *Mais informações → Executar assim mesmo*). Ele cria atalho na Área de Trabalho/Menu Iniciar.
-3. Instale o **VB-CABLE** (o próprio app abre o download na primeira execução, se faltar) e reinicie.
-4. No app: **Saída = `CABLE Input`** e **Microfone = seu microfone real**.
-5. No seu app de voz/jogo: **microfone de entrada = `CABLE Output (VB-Audio Virtual Cable)`**.
+Siga os passos **na ordem**. Leva uns 5 minutos e você só faz isso **uma vez**.
 
-Adicione sons arrastando `.mp3` para a janela ou no botão **➕ Adicionar**.
+### Passo 1 — Instalar o VB-CABLE (o "microfone virtual")
+
+Sem isso o Soundpad **não funciona**. É de graça.
+
+1. Abra este site: **https://vb-audio.com/Cable/**
+2. Clique no botão **"Download"** e salve o arquivo `.zip`.
+3. Abra o `.zip` baixado e **extraia** (clique com o botão direito → *Extrair tudo*).
+4. Dentro da pasta, clique com o **botão direito** em **`VBCABLE_Setup_x64.exe`** →
+   **"Executar como administrador"**.
+5. Clique em **"Install Driver"** e aguarde a mensagem de sucesso.
+6. **Reinicie o computador** (importante!).
+
+### Passo 2 — Baixar o Soundpad
+
+1. Nesta página do GitHub, clique no botão verde **"Code"** e depois em
+   **"Download ZIP"**.
+2. Abra o `.zip` baixado e **extraia** (botão direito → *Extrair tudo*).
+3. Guarde a pasta extraída num lugar fixo (ex.: Área de Trabalho). Pronto.
+
+### Passo 3 — Abrir o Soundpad (é só um clique)
+
+1. Entre na pasta que você extraiu e dê **dois cliques** em
+   **`Executar-Soundpad.bat`**.
+2. Na **primeira vez**, ele instala sozinho um componente do Windows (o .NET) e
+   monta o programa — pode demorar alguns minutos. Deixe a janela preta aberta.
+   > Se aparecer uma tela azul ("O Windows protegeu o computador"), clique em
+   > **"Mais informações" → "Executar assim mesmo"**.
+3. Quando terminar, a janela do **Simple Soundpad** abre. Nas próximas vezes é
+   rápido — sempre abra pelo mesmo `Executar-Soundpad.bat`.
+
+### Passo 4 — Configurar o Soundpad (dentro do app)
+
+1. No campo **"Saída"**, escolha **`CABLE Input`**.
+2. No campo **"Microfone"**, escolha **o seu microfone de verdade** (fone/headset).
+
+Pronto — o Soundpad já está misturando sua voz com os efeitos.
+
+### Passo 5 — Usar no Discord / jogo / chamada
+
+No programa onde você fala (Discord, jogo, Zoom, etc.), entre nas
+**configurações de voz** e escolha como **microfone de entrada**:
+
+> **`CABLE Output (VB-Audio Virtual Cable)`**
+
+Agora, quando você tocar um som no Soundpad, as outras pessoas ouvem
+**a sua voz + o efeito** ao mesmo tempo. 🎉
+
+### Como colocar e tocar os sons
+
+- **Adicione seus sons**: **arraste arquivos `.mp3`** para dentro da janela, ou
+  clique em **➕ Adicionar**. (Os sons não vêm junto no download por questão de
+  direitos autorais — use os seus.)
+- Para **tocar**: clique no botão do som **ou** aperte a tecla de atalho dele
+  (F1, F2, F3... por padrão) — funciona **até dentro do jogo**, sem precisar
+  abrir a janela.
+
+### Deu algum problema?
+
+- **"Não escuto os efeitos na chamada"** → confira o Passo 5: o microfone no
+  Discord/jogo tem que ser o **`CABLE Output`**, não o seu microfone comum.
+- **"A tecla de atalho não funciona dentro do jogo"** → feche o app e abra-o
+  **como administrador** (botão direito no **`Executar-Soundpad.bat`** →
+  *Executar como administrador*). Isso acontece quando o jogo também roda como
+  administrador.
+- **"Não aparece `CABLE Input`/`CABLE Output`"** → o VB-CABLE não foi instalado
+  ou o PC não foi reiniciado. Refaça o Passo 1.
 
 ## Compilar do código
 
